@@ -1,0 +1,195 @@
+{
+  "synthetic_data": false,
+  "rows": {
+    "all_clean": 110521,
+    "booked_ahead": 71959,
+    "train": 35616,
+    "valid": 13257,
+    "test": 23086
+  },
+  "test_period": [
+    "2016-05-30",
+    "2016-06-08"
+  ],
+  "models": {
+    "XGBoost": {
+      "roc_auc": 0.6013401221750581,
+      "average_precision": 0.3384571856686667,
+      "brier": 0.19217802584171295,
+      "mean_predicted": 0.3121820092201233,
+      "observed_rate": 0.2621935372086979,
+      "at_20pct": {
+        "share_contacted": 0.2,
+        "contacted": 4617,
+        "no_shows_reached": 1678,
+        "recall": 0.2772179084751363,
+        "precision": 0.36343946285466755,
+        "lift": 1.3861495852408483
+      }
+    },
+    "Logistic regression": {
+      "roc_auc": 0.6008618472791114,
+      "average_precision": 0.33720788077499075,
+      "brier": 0.1913470662439065,
+      "mean_predicted": 0.30746593280177215,
+      "observed_rate": 0.2621935372086979,
+      "at_20pct": {
+        "share_contacted": 0.2,
+        "contacted": 4617,
+        "no_shows_reached": 1693,
+        "recall": 0.27969601850322157,
+        "precision": 0.36668832575265325,
+        "lift": 1.3985406721172564
+      }
+    },
+    "Longest wait first": {
+      "roc_auc": 0.544735509147465,
+      "average_precision": 0.2851722032707136,
+      "brier": 0.19463811335885056,
+      "mean_predicted": 0.3044373747563154,
+      "observed_rate": 0.2621935372086979,
+      "at_20pct": {
+        "share_contacted": 0.2,
+        "contacted": 4617,
+        "no_shows_reached": 1382,
+        "recall": 0.22831653725425408,
+        "precision": 0.2993285683344163,
+        "lift": 1.1416321375463958
+      }
+    }
+  },
+  "auc_interval": [
+    0.593589833653585,
+    0.6105837833177151
+  ],
+  "capacity": [
+    {
+      "share_contacted": 0.1,
+      "contacted": 2309,
+      "no_shows_reached": 903,
+      "recall": 0.14918222369073186,
+      "precision": 0.3910783889129493,
+      "lift": 1.4915638008333632
+    },
+    {
+      "share_contacted": 0.2,
+      "contacted": 4617,
+      "no_shows_reached": 1678,
+      "recall": 0.2772179084751363,
+      "precision": 0.36343946285466755,
+      "lift": 1.3861495852408483
+    },
+    {
+      "share_contacted": 0.3,
+      "contacted": 6926,
+      "no_shows_reached": 2391,
+      "recall": 0.39501073847678836,
+      "precision": 0.34522090672827027,
+      "lift": 1.3166644395719225
+    },
+    {
+      "share_contacted": 0.4,
+      "contacted": 9234,
+      "no_shows_reached": 3053,
+      "recall": 0.5043779943829506,
+      "precision": 0.3306259475850119,
+      "lift": 1.2609996077891268
+    },
+    {
+      "share_contacted": 0.5,
+      "contacted": 11543,
+      "no_shows_reached": 3693,
+      "recall": 0.6101106889145879,
+      "precision": 0.31993415923070256,
+      "lift": 1.2202213778291755
+    }
+  ],
+  "same_day": {
+    "share_of_visits": 0.3489110666751115,
+    "no_show_rate": 0.046470618743841084,
+    "booked_ahead_no_show_rate": 0.285190177740102,
+    "auc_if_included": 0.7310375740785605
+  },
+  "ablation_auc": {
+    "final": 0.6013401221750581,
+    "without_age": 0.5809321908999904,
+    "with_gender": 0.6016794262086301,
+    "with_neighbourhood": 0.6017031748236863,
+    "without_history": 0.5912635949909539
+  },
+  "fairness": {
+    "gender_group": {
+      "recall_gap": 0.05353568577694398,
+      "false_positive_gap": 0.016130081437979976,
+      "selection_ratio": 0.8789301182159255,
+      "worst_calibration_error": 0.05357274435490472,
+      "lowest_recall_group": "Men",
+      "highest_recall_group": "Women"
+    },
+    "age_group": {
+      "recall_gap": 0.40819745599481283,
+      "false_positive_gap": 0.3131827779957137,
+      "selection_ratio": 0.07387476636496122,
+      "worst_calibration_error": 0.06198633765987971,
+      "lowest_recall_group": "65+",
+      "highest_recall_group": "18-34"
+    },
+    "age_and_gender": {
+      "recall_gap": 0.43689483146327224,
+      "false_positive_gap": 0.3413429089648011,
+      "selection_ratio": 0.06040918267330929,
+      "worst_calibration_error": 0.07158646823025278,
+      "lowest_recall_group": "Women 65+",
+      "highest_recall_group": "Women 18-34"
+    }
+  },
+  "balanced_option": {
+    "quotas": {
+      "0-17": 0.21963562753036436,
+      "18-34": 0.22381930184804927,
+      "35-49": 0.2099776619508563,
+      "50-64": 0.17109867039888033,
+      "65+": 0.16091954022988506
+    },
+    "gaps": {
+      "recall_gap": 0.053874813710879293,
+      "false_positive_gap": 0.055697132295692314,
+      "selection_ratio": 0.7183864331817559,
+      "worst_calibration_error": 0.06198633765987971,
+      "lowest_recall_group": "65+",
+      "highest_recall_group": "35-49"
+    },
+    "one_list": {
+      "contacted": 0.19999133674088193,
+      "no_shows_reached": 1685,
+      "recall": 0.2783743598215761,
+      "precision": 0.3649555988737275
+    },
+    "quota_per_age_band": {
+      "contacted": 0.19899506194230268,
+      "no_shows_reached": 1595,
+      "recall": 0.2635056996530646,
+      "precision": 0.34719198955158903
+    }
+  },
+  "drift": {
+    "train_no_show_rate": 0.29601864330637917,
+    "test_no_show_rate": 0.2621935372086979,
+    "share_contacted_if_cutoff_were_fixed": 0.2710300615091397
+  },
+  "shap_importance": {
+    "age": 0.22075000405311584,
+    "lead_days": 0.21202999353408813,
+    "booked_hour": 0.0806099995970726,
+    "prior_no_show_rate": 0.0641700029373169,
+    "weekday": 0.04848000034689903,
+    "same_day_bookings": 0.04055999964475632,
+    "welfare": 0.035429999232292175,
+    "prior_visits": 0.03455999866127968,
+    "prior_no_shows": 0.021400000900030136,
+    "alcoholism": 0.011020000092685223,
+    "diabetes": 0.010569999925792217,
+    "hypertension": 0.004370000213384628,
+    "disability": 0.0004199999966658652
+  }
+}
