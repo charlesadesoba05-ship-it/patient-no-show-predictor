@@ -1,0 +1,11 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+# The Kaggle file has its own licence, so it is never committed.
+data/*.csv
+# Rebuilt by `python -m noshow.train`
+models/
+synthetic_run/
